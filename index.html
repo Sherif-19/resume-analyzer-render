@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Resume Analyzer{% endblock %}
+{% block content %}
+<section class="hero row align-items-center g-5">
+  <div class="col-lg-6 hero-copy"><div class="eyebrow"><span></span> YOUR CAREER, WITH MORE CLARITY</div><h1>Make your next application <em>count.</em></h1><p class="lead-copy">A thoughtful resume review, built around the role you want. See your strengths, spot the gaps, and get practical next steps.</p>
+    <div class="trust-row"><div class="trust-item"><span class="trust-icon">✓</span><span>Skills &amp; keyword match</span></div><div class="trust-item"><span class="trust-icon">✓</span><span>Clear next steps</span></div></div>
+  </div>
+  <div class="col-lg-6"><div class="form-card"><div class="card-heading"><div><div class="eyebrow">START YOUR REVIEW</div><h2>Analyze your resume</h2></div><span class="step-badge">01 / 01</span></div>
+    <form method="post" enctype="multipart/form-data">
+      <label class="form-label" for="resume">Resume file <span class="required">*</span></label>
+      <label class="drop-zone" for="resume"><input class="visually-hidden" type="file" name="resume" id="resume" accept=".pdf,.docx,.txt" required><span class="upload-icon">↑</span><strong id="file-name">Choose a file or drag it here</strong><small>PDF, DOCX, or TXT · Up to 8 MB</small></label>
+      <label class="form-label mt-4" for="job_title">Job title <span class="optional">OPTIONAL</span></label><input class="form-control" id="job_title" name="job_title" placeholder="e.g. Junior Data Analyst">
+      <label class="form-label mt-4" for="job_description">Job description <span class="optional">OPTIONAL, RECOMMENDED</span></label><textarea class="form-control" id="job_description" name="job_description" rows="5" placeholder="Paste the job requirements here for a more relevant match score..."></textarea>
+      <button class="btn btn-primary w-100 mt-4" type="submit">Analyze my resume <span>→</span></button><p class="privacy-note">Your file is processed securely and deleted after analysis.</p>
+    </form></div></div>
+</section>
+<section class="how-section" id="how-it-works"><div class="eyebrow">A SIMPLE, USEFUL PROCESS</div><h2>Good feedback starts with a clear view.</h2><div class="row g-3 mt-2">
+  <div class="col-md-4"><details class="step-card"><summary><span class="step-number">01</span><h3>Share your resume</h3><span class="step-toggle" aria-hidden="true">+</span><p>Upload a PDF, DOCX, or TXT file. Your original file is removed after the review.</p></summary><div class="step-detail"><p>Choose a text-based resume file up to 8 MB. We read it for relevant skills and sections, then remove the uploaded document after the analysis.</p><a href="#resume">Go to resume upload <span aria-hidden="true">→</span></a></div></details></div>
+  <div class="col-md-4"><details class="step-card"><summary><span class="step-number">02</span><h3>Choose a role</h3><span class="step-toggle" aria-hidden="true">+</span><p>Paste a job description so the review can focus on relevant requirements.</p></summary><div class="step-detail"><p>Add a job title and paste the role description. We compare the language in the listing with your resume to highlight related skills and keywords.</p><a href="#job_description">Add a job description <span aria-hidden="true">→</span></a></div></details></div>
+  <div class="col-md-4"><details class="step-card"><summary><span class="step-number">03</span><h3>Plan your edits</h3><span class="step-toggle" aria-hidden="true">+</span><p>Review matched skills, missing details, and suggestions for your next draft.</p></summary><div class="step-detail"><p>Your review shows an ATS-style score, matched skills and keywords, plus practical suggestions. Use the feedback to guide your own edits.</p><a href="#resume">Start your review <span aria-hidden="true">→</span></a></div></details></div>
+</div><p class="disclaimer">A practical guide based on keyword matching. It is not a hiring decision or a guarantee of ATS results.</p></section>
+<script>
+const input=document.getElementById('resume'),drop=document.querySelector('.drop-zone'),name=document.getElementById('file-name');
+function showFile(file){if(file){const transfer=new DataTransfer();transfer.items.add(file);input.files=transfer.files;name.textContent=file.name;drop.classList.add('has-file')}}
+input.addEventListener('change',()=>showFile(input.files[0]));
+['dragenter','dragover'].forEach(event=>drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('is-dragging')}));
+['dragleave','drop'].forEach(event=>drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove('is-dragging')}));
+drop.addEventListener('drop',e=>showFile(e.dataTransfer.files[0]));
+</script>
+{% endblock %}
